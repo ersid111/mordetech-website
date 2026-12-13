@@ -4,6 +4,7 @@
 
 @layer base {
   :root {
+    color-scheme: dark;
     --font-display: 'Archivo', system-ui, sans-serif;
     --font-body: 'Source Sans 3', system-ui, sans-serif;
     --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
@@ -27,58 +28,490 @@
   [id] { scroll-margin-top: 6rem; }
 
   /* Visible focus everywhere, not just where a component remembered to add it. */
-  :focus-visible { @apply outline-none ring-2 ring-blue-deep ring-offset-2 ring-offset-paper rounded-sm; }
-  .on-dark :focus-visible { @apply ring-blue-light ring-offset-ground; }
+  :focus-visible { @apply outline-none ring-2 ring-accent-deep ring-offset-2 ring-offset-paper rounded-sm; }
+  .on-dark :focus-visible { @apply ring-accent-light ring-offset-ground; }
 }
 
 @layer components {
-  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-8; }
-  .eyebrow { @apply font-mono text-[0.72rem] uppercase tracking-[0.18em] text-blue-deep; }
-  .on-dark .eyebrow { @apply text-blue-light; }
+  .shell { @apply mx-auto w-full max-w-shell px-5 sm:px-[min(5.7vw,88px)]; }
+  .eyebrow { @apply flex items-center gap-3 font-medium font-mono text-[0.72rem] uppercase tracking-[0.18em] text-accent-deep; }
+  .eyebrow::before { content: ''; width: 1.4rem; height: .85rem; background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px); transform: skew(-25deg); margin-left: 3px; }
+  .on-dark .eyebrow { @apply text-accent-light; }
   .lede { @apply text-step-1 text-ink-soft max-w-prose; }
   .on-dark .lede { @apply text-ink-invert/75; }
 
   /* Ghost buttons appear on both grounds. Declared once here rather than
      branching in the component, so neither context can be forgotten. */
   .btn-ghost { @apply border border-ink-muted text-ink-soft hover:text-ink hover:border-ink; }
-  .on-dark .btn-ghost { @apply border-ink-invert/45 text-ink-invert hover:text-blue-light hover:border-blue-light; }
+  .on-dark .btn-ghost { @apply border-ink-invert/45 text-ink-invert hover:text-accent-light hover:border-accent-light; }
 }
 
-/* ---- Hero growth animation ----------------------------------------------
-   Lengths below are measured with tools/qa/pathlen.mjs and must stay >= the
-   longest path in each group, or the dash pattern repeats and the stroke
-   appears as broken segments. Strokes are drawn by animating dash offset; nodes scale in after the branch
-   that carries them. Runs once and stops: `forwards` holds the final state so
-   nothing loops in the corner of the reader's eye. */
-@layer components {
-  .growth .gt-draw {
-    stroke-dasharray: var(--len, 300);
-    stroke-dashoffset: var(--len, 300);
-    animation: gt-draw 1.1s cubic-bezier(.33, .7, .4, 1) forwards;
-  }
-  .growth .gt-floor { opacity: 0; animation: gt-fade .7s ease-out .05s forwards; }
-  .growth .gt-root   { --len: 95;  }
-  .growth .gt-trunk  { --len: 190; animation-duration: 1.5s; animation-delay: .5s; }
-  .growth .gt-branch { --len: 105; animation-duration: .85s; }
-  .growth .gt-crown  { --len: 82;  animation-duration: .8s;  animation-delay: 2.1s; }
-  .growth .gt-twig   { --len: 55;  animation-duration: .7s;  }
 
-  .growth .gt-node {
-    opacity: 0;
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: gt-pop .5s cubic-bezier(.2, .9, .3, 1.2) forwards;
-  }
+.brand-name {
+  display: grid;
+  gap: 5px;
+  font: 800 1.52rem/.96 var(--font-display), sans-serif;
+  color: #fff;
+  letter-spacing: -.05em;
 }
+.brand-name small {
+  font: 600 .6rem/1 var(--font-display), sans-serif;
+  letter-spacing: .49em;
+  text-transform: uppercase;
+  padding-left: 2px;
+}
+.desktop-link { font: 500 .96rem var(--font-display), sans-serif; padding: .65rem 0; }
+.desktop-link[aria-current], .desktop-link:hover { color: theme(colors.accent.DEFAULT); }
+.subnav {
+  position: absolute;
+  top: calc(100% + .65rem);
+  left: -1rem;
+  width: 16rem;
+  padding: .6rem;
+  border: 1px solid theme(colors.paper.edge);
+  border-radius: 14px;
+  background: theme(colors.paper.raised);
+  box-shadow: 0 18px 42px #10255618;
+}
+.subnav a { padding: .65rem .8rem; display: block; border-radius: 8px; }
+.subnav a:hover { background: theme(colors.accent.wash); color: theme(colors.accent.DEFAULT); }
+.plant-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  background: #041420;
+}
+.plant-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(153deg, #3be0ff16 0 1px, transparent 1px 45px),
+              repeating-linear-gradient(25deg, #3be0ff16 0 1px, transparent 1px 45px);
+  mask-image: radial-gradient(ellipse 83% 74% at 78% 86%, #000 5%, transparent 100%);
+  pointer-events: none;
+}
+.intro {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 44% 56%;
+  padding-block: clamp(62px,5.5vw,88px);
+}
+.hero-copy { position: relative; z-index: 1; pointer-events: none; }
+.hero-copy > * { pointer-events: auto; }
+.hero-copy .eyebrow { color: theme(colors.accent.DEFAULT); }
+.hero-copy h1 {
+  margin: 1.55rem 0;
+  font-size: min(5.14vw, 5rem);
+  font-weight: 600;
+  letter-spacing: -.058em;
+  line-height: 1.014;
+  white-space: nowrap;
+}
+.hero-copy h1 span { color: theme(colors.action); }
+.hero-description {
+  max-width: min(33vw, 30rem);
+  color: theme(colors.ink.soft);
+  font-size: clamp(1.1rem,1.48vw,1.39rem);
+  line-height: 1.5;
+}
+.hero-actions { display: flex; gap: .85rem; margin-top: 2.1rem; }
+.hero-actions a { font-size: clamp(.875rem,1.075vw,1rem); padding: 1rem clamp(1rem,1.7vw,1.7rem); }
+.hero-actions .btn-ghost { color: theme(colors.ink.DEFAULT); border-color: #536f85; background: #0d2434; }
+.hero-actions .btn-ghost:hover { border-color: theme(colors.action); color: theme(colors.action); }
 
-@keyframes gt-draw { to { stroke-dashoffset: 0; } }
-@keyframes gt-fade { to { opacity: 1; } }
-@keyframes gt-pop  { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: scale(1); } }
-
-/* Reduced motion: show the finished illustration, animate nothing. The global
-   rule below shortens durations, but these also need their start state undone,
-   or the drawing would simply never appear. */
+/* Keep both actions on the same row at narrow laptop widths. */
+@media (min-width: 901px) and (max-width: 980px) {
+  .hero-actions { gap: .45rem; }
+}
+/* Isometric production cell. All SVG coordinates use the source image frame. */
+.inspection { margin: 0 -5% 0 -4%; position: relative; --cycle: 8s; }
+.machine { position: relative; aspect-ratio: 3/2; }
+.machine img {
+  width: 100%;
+  mix-blend-mode: lighten;
+  mask-image: linear-gradient(90deg, transparent, black 3%, black 96%, transparent),
+              linear-gradient(transparent, black 1.3%, black 98.5%, transparent),
+              radial-gradient(ellipse 16% 20% at 1% 0%, transparent 65%, black);
+  mask-composite: intersect;
+}
+.cell-fx { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sweep, .targets { filter: drop-shadow(0 0 6px #00dbff); }
+.wire { stroke: #5debff; stroke-width: 3; stroke-dasharray: 6 11; opacity: .78; }
+.transfer, .motor-feed {
+  stroke: #e8ffff;
+  stroke-width: 9;
+  stroke-dasharray: 6 105;
+  filter: drop-shadow(0 0 7px #05edff);
+}
+.motor-feed { stroke: #71feff; }
+.spot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: clamp(30px,2.32vw,37px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: theme(colors.action);
+  background: #042031;
+  border: 1.5px solid currentColor;
+  box-shadow: 0 0 0 6px #00dcff33, 0 3px 10px #00225840;
+}
+.spot::after { content: ''; position: absolute; inset: -7px; border: 1px solid #37ddff; border-radius: 50%; }
+.spot svg { width: 74%; }
+.spot:hover, .spot[aria-expanded=true] { background: theme(colors.action); color: theme(colors.ground.DEFAULT); }
+.spot[aria-expanded=true] svg { transform: rotate(45deg); }
+.equipment-detail {
+  position: absolute;
+  z-index: 4;
+  top: 25%;
+  width: min(58%, 290px);
+  padding: 1.3rem;
+  background: theme(colors.paper.raised);
+  border: 1px solid theme(colors.paper.edge);
+  box-shadow: 0 18px 50px #06163233;
+  border-radius: 16px;
+}
+.equipment-detail.left { left: 1%; }
+.equipment-detail.right { right: 3%; }
+.equipment-detail strong { font: 600 1.1rem var(--font-display); }
+.equipment-detail p { color: theme(colors.ink.soft); margin: .5rem 0 1rem; line-height: 1.35; }
+.equipment-detail a { font-weight: 600; color: theme(colors.accent.deep); }
+.equipment-detail button { position: absolute; top: 4px; right: 6px; width: 38px; height: 38px; font-size: 1.55rem; }
+.simulation {
+  position: absolute;
+  bottom: 1%;
+  right: 5%;
+  background: #0b2336f5;
+  border: 1px solid #24516a;
+  border-radius: 14px;
+  box-shadow: 0 9px 36px #12356a12;
+  padding: .8rem .65rem .8rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+}
+.monitor { display: flex; color: theme(colors.action); align-items: center; gap: .8rem; margin-right: .45rem; }
+.monitor span { font: 500 .64rem/1.2 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
+.phase { display: grid; font: 600 .9rem/1.5 var(--font-display); color: theme(colors.ink.DEFAULT); }
+.phase b { grid-area: 1/1; opacity: 0; font-weight: inherit; }
+.phase b:last-child { opacity: 1; }
+.simulation button {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  background: #19354b;
+  color: theme(colors.accent.deep);
+}
+.simulation button:hover { color: theme(colors.ground.DEFAULT); background: theme(colors.action); }
+@media (prefers-reduced-motion: no-preference) {
+  .spot::after { animation: sonar 2.4s ease-out infinite; }
+  .sweep { animation: scan 2s ease-in-out infinite; transform-origin: 888px 352px; }
+  .optics { animation: capture var(--cycle) linear infinite; }
+  .targets { animation: inspect var(--cycle) linear infinite; }
+  .transfer { animation: transmit var(--cycle) linear infinite; }
+  .uplink { animation-delay: calc(var(--cycle) * -0.75); }
+  .motor-feed { animation: sample 2.6s linear infinite; }
+  .plc-pass { animation: received var(--cycle) linear infinite; }
+  .phase b { animation: announce var(--cycle) steps(1) infinite; }
+  .phase b:nth-child(2) { animation-delay: calc(var(--cycle) * -0.75); }
+  .phase b:nth-child(3) { animation-delay: calc(var(--cycle) * -0.5); }
+  .phase b:nth-child(4) { animation-delay: calc(var(--cycle) * -0.25); }
+}
+.inspection[data-paused=true] *, .inspection[data-paused=true] .spot::after { animation-play-state: paused; }
+@keyframes announce { 0% { opacity: 1; } 25%,100% { opacity: 0; } }
+@keyframes sonar { from { transform: scale(.9); opacity: 1; } to { transform: scale(1.65); opacity: 0; } }
+@keyframes scan {
+  0%,100% { transform: translateY(-8px); }
+  50% { transform: translate(48px,116px) rotate(-10deg) scaleX(3.1); }
+}
+@keyframes capture { 0%, 24%, 100% { opacity: 1; } 30%, 95% { opacity: .36; } }
+@keyframes inspect { 0%,23%,96%,100% { opacity: 0; } 27%,43% { opacity: 1; } 53%,90% { opacity: .45; } }
+@keyframes transmit { 0%,37% { stroke-dashoffset: 7; } 50%,100% { stroke-dashoffset: -101; } }
+@keyframes sample { from { stroke-dashoffset: 7; } to { stroke-dashoffset: -101; } }
+@keyframes received { 0%,49%,99%,100% { opacity: 0; } 51%,95% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .growth .gt-draw { stroke-dashoffset: 0; animation: none; }
-  .growth .gt-node, .growth .gt-floor { opacity: 1; animation: none; }
+  .simulation button, .transfer, .motor-feed { display: none; }
+}
+
+.technologies { background: theme(colors.paper.raised); border-block: 1px solid theme(colors.paper.edge); }
+.technologies .shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 2.25rem;
+  color: #afc2d4;
+}
+.technologies p {
+  font: 500 .72rem/1.6 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .14em;
+  padding-right: 3vw;
+  border-right: 1px solid #355269;
+}
+.technologies .shell > span { display: flex; align-items: center; font-family: var(--font-display); }
+.siemens { font-size: clamp(1.35rem,2vw,2rem); letter-spacing: .015em; font-weight: 800; }
+.mitsubishi { font-size: clamp(.77rem,1.04vw,1rem); line-height: .98; letter-spacing: -.02em; font-weight: 800; gap: .4em; }
+.schneider { flex-direction: column; font-size: clamp(1.35rem,1.85vw,1.88rem); letter-spacing: -.055em; line-height: .9; font-weight: 700; }
+.schneider small { font-size: .62em; letter-spacing: .02em; margin-left: .8em; }
+.opc { font-weight: 800; font-style: italic; font-size: clamp(1.35rem,2vw,2.2rem); letter-spacing: -.065em; gap: .16em; }
+.opc i { font-weight: 500; }
+.mqtt { font-size: clamp(1.2rem,1.9vw,1.9rem); font-weight: 700; gap: .18em; letter-spacing: -.05em; }
+.equipment-card {
+  border-radius: 18px;
+  border: 1px solid theme(colors.paper.edge);
+  background: theme(colors.paper.DEFAULT);
+  padding: 1.6rem;
+  transition: background .25s;
+}
+.equipment-card:hover { background: theme(colors.accent.wash); }
+.equipment-card:hover h3 { color: theme(colors.accent.DEFAULT); }
+.product {
+  aspect-ratio: 1.5;
+  background: url(/images/equipment.webp) no-repeat 0 0 / 200% 200%;
+  mask-image: radial-gradient(ellipse 66% 68%, black 70%, transparent 100%);
+  margin: 0 auto 1.6rem;
+  width: 100%;
+  max-width: 310px;
+  transition: transform .4s;
+}
+.equipment-card:hover .product { transform: translateY(-6px); }
+.product.smart-automation { background-position: 100% 0; }
+.product.industrial-iot-oee { background-position: 0 100%; }
+.product.predictive-maintenance-energy { background-position: 100% 100%; }
+
+@media (min-width: 901px) and (max-width: 1110px) {
+  .hero-actions a { padding: .85rem; font-size: .85rem; gap: .4rem; }
+  .simulation { bottom: -9%; }
+  .inspection { margin-left: 0; }
+}
+@media (max-width: 900px) {
+  .intro { display: flex; flex-direction: column; align-items: stretch; padding-block: 2.9rem 1.7rem; }
+  .hero-copy h1 { font-size: clamp(2.4rem,10.55vw,4.35rem); margin-block: 1.25rem; }
+  .hero-description { max-width: 29rem; font-size: 1.095rem; }
+  .hero-actions { gap: .6rem; margin-top: 1.45rem; }
+  .hero-actions a { padding: .9rem 1.3rem; }
+  .inspection { margin: 2rem auto 0; width: 100%; max-width: 610px; }
+  .technologies .shell { display: grid; grid-template-columns: repeat(3,1fr); justify-items: center; gap: 1.5rem .6rem; }
+  .technologies p { border: 0; padding: 0; font-size: .64rem; }
+  .simulation { bottom: -2%; right: 0; }
+  .plant-hero::before { mask-image: radial-gradient(ellipse 90% 44% at 80% 90%, black, transparent); }
+}
+@media (max-width: 600px) {
+  .intro { padding-top: 2.35rem; }
+  .hero-copy .eyebrow { font-size: .65rem; }
+  .hero-actions a { flex: auto; padding: .86rem .25rem; font-size: clamp(.76rem,3.5vw,.95rem); gap: .35rem; }
+  .simulation { position: relative; margin: 1rem auto 0; width: fit-content; padding: .55rem .65rem; }
+  .monitor { gap: .45rem; margin-right: .2rem; }
+  .monitor span { font-size: .58rem; }
+  .phase { font-size: .8rem; }
+  .monitor svg { width: 26px; }
+  .spot { width: 26px; }
+  .wire { stroke-width: 5px; }
+  .transfer { stroke-width: 12px; }
+  .equipment-detail { top: 6%; font-size: .9rem; width: 68%; padding: .9rem; }
+  .equipment-detail strong { font-size: .95rem; }
+  .equipment-detail button { top: 0; right: 1px; }
+  .equipment-detail.left { left: -3%; }
+  .equipment-detail.right { right: -3%; }
+  .technologies .shell { padding-block: 1.5rem; }
+  .technologies p { font-size: .59rem; }
+  .siemens, .schneider, .opc, .mqtt { font-size: 4.3vw; }
+  .mitsubishi { font-size: 2.45vw; }
+  .technologies svg { width: 6vw; height: 6vw; }
+  .brand-name { font-size: 1.3rem; }
+  .brand-name small { font-size: .51rem; }
+}
+@media (max-width: 359px) {
+  .hero-copy h1 { font-size: 10.35vw; }
+  .monitor svg { display: none; }
+  .hero-actions svg { width: 15px; }
+  .equipment-detail { top: -9%; }
+}
+/* Each node lights when the sample reaches it. The path turns vertical on phones. */
+.signal-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: theme(colors.accent.light);
+  font: 500 .85rem var(--font-mono), monospace;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  background: theme(colors.ground.DEFAULT);
+}
+.signal-chain li:not(:last-child)::before, .signal-chain li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 44px;
+  left: 22px;
+  width: 2px;
+  height: calc(100% - 44px);
+  background: theme(colors.ground.edge);
+  transform-origin: top left;
+}
+.signal-chain li:not(:last-child)::after { background: theme(colors.action); }
+@media (min-width: 1024px) {
+  .signal-node { position: relative; }
+  .signal-chain li:not(:last-child)::before, .signal-chain li:not(:last-child)::after {
+    left: 44px;
+    top: 22px;
+    width: calc(100% - 44px);
+    height: 2px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .transmitting li .signal-node {
+    animation: receive .95s ease;
+    animation-delay: inherit;
+  }
+  .transmitting li:not(:last-child)::after {
+    animation: send .85s linear backwards;
+    animation-delay: inherit;
+  }
+}
+@keyframes receive {
+  30%, 75% { background: theme(colors.action); color: theme(colors.ground.DEFAULT); box-shadow: 0 0 26px #30e3fa55; }
+}
+@keyframes send { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* Signal trace on the interior page headers. */
+@media (min-width: 1024px) {
+  main > section.on-dark:first-of-type:has(h1):not(.plant-hero) {
+    position: relative;
+    isolation: isolate;
+    background-image: radial-gradient(ellipse at 90% 60%, #162939, transparent 55%);
+  }
+  main > section.on-dark:first-of-type:has(h1):not(.plant-hero)::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 0 54%;
+    background: url(/images/waveform.svg) center right / 100% auto no-repeat,
+      radial-gradient(#8394a466 1px, transparent 1px) center / 20px 20px;
+    mask-image: linear-gradient(90deg, transparent, #000 55%);
+  }
+}
+
+.monitor::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 6%;
+  width: 88%;
+  height: 2px;
+  transform-origin: left;
+  background: theme(colors.action);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .monitor::after { animation: cycle var(--cycle) linear infinite; }
+  .inspection[data-paused=true] .monitor::after { animation-play-state: paused; }
+  @keyframes cycle { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+}
+@media (max-width: 900px) {
+  .machine { max-width: 100%; }
+}
+
+.demo-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  border-radius: 999px;
+  padding-inline: clamp(1rem,1.7vw,1.7rem);
+  font: 600 clamp(.875rem,1.075vw,1rem) var(--font-display);
+}
+.ai-chip { color: theme(colors.action); }
+.inspection[data-reject=true] .phase b:not(:first-child) { color: theme(colors.signal.crit); }
+@media (prefers-reduced-motion: no-preference) {
+  .inference { animation-delay: calc(var(--cycle) * -.25); }
+  .ai-chip { animation: thinking var(--cycle) ease-in-out infinite; }
+}
+@keyframes thinking {
+  0%,20%,50%,100% { filter: none; }
+  25%,40% { filter: drop-shadow(0 0 18px #00dafa); color: white; }
+}
+body:has(.vision-demo[open]) { overflow: hidden; }
+.vision-demo {
+  position: fixed;
+  margin: auto;
+  background: theme(colors.ground.DEFAULT);
+  color: theme(colors.ink.DEFAULT);
+  width: min(520px, 94vw);
+  max-height: 92dvh;
+  border: 1px solid #31556d;
+  padding: clamp(1rem, 4vw, 2rem);
+  border-radius: 20px;
+  box-shadow: 0 24px 80px #00101a99;
+}
+.vision-demo::backdrop { background: #010b15cf; backdrop-filter: blur(6px); }
+.close-demo { position: absolute; top: 10px; right: 12px; font-size: 1.7rem; width: 40px; height: 40px; }
+.close-demo:hover { color: theme(colors.action); }
+.sample-picker {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 6px;
+  margin-block: 1.25rem;
+}
+.sample-picker button {
+  border-radius: 8px;
+  font: 600 .9rem var(--font-display);
+  background: theme(colors.paper.raised);
+  padding-block: .75rem;
+}
+.sample-picker button[aria-pressed=true], .sample-picker button:hover {
+  color: theme(colors.action);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+.camera-view { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.bore {
+  text-align: center;
+  background: #0b2032;
+  border-radius: 12px;
+  padding: .6rem;
+  color: theme(colors.signal.crit);
+}
+.bore[data-clear=true] { color: theme(colors.signal.ok); }
+.bore span {
+  font: 500 .72rem var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .11em;
+  color: theme(colors.ink.soft);
+}
+.bore-image { position: relative; max-width: 160px; margin: .6rem auto; }
+.bore canvas { width: 100%; border-radius: 6px; }
+.bore-image::after {
+  position: absolute;
+  content: '';
+  inset: 10%;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bore-image::before {
+    content: '';
+    position: absolute;
+    height: 3px;
+    width: 100%;
+    background: theme(colors.action);
+    left: 0;
+    box-shadow: 0 0 14px #00eaff;
+    animation: inspect-sample .7s ease-out forwards;
+  }
+}
+@keyframes inspect-sample { from { top: 0; } 90% { opacity: 1; } to { top: 100%; opacity: 0; } }
+.verdict { display: flex; align-items: center; justify-content: space-between; margin-block: 1rem; }
+.verdict strong { font: 600 1.2rem var(--font-display); }
+.verdict button { font-weight: 600; padding: .65rem 1rem; border-radius: 999px; background: theme(colors.action); color: theme(colors.ground.DEFAULT); }
+.verdict button:hover { background: theme(colors.accent.deep); }
+@media (max-width: 600px) {
+  .demo-trigger { flex: auto; padding-inline: .45rem; font-size: clamp(.76rem,3.5vw,.95rem); gap: .35rem; }
+  .vision-demo { font-size: .93rem; }
+  .verdict strong { font-size: 1rem; }
 }

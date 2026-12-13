@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" fill="none">
+  <defs>
+    <path id="trace" d="M0 213H110L119 194 130 233 147 151 158 256 178 122 196 272 212 161 231 229 248 190 269 213H328L340 204 350 234 367 136 381 285 399 69 414 313 432 102 448 261 465 156 483 238 495 196 510 213H595L610 196 628 243 646 119 659 277 680 70 696 312 720 150" />
+  </defs>
+  <g stroke="#30e3fa" stroke-width="2">
+    <use href="#trace" opacity=".9"/>
+    <use href="#trace" y="12" opacity=".42"/>
+    <use href="#trace" y="24" opacity=".2"/>
+    <use href="#trace" y="36" opacity=".09"/>
+    <circle cx="399" cy="69" r="12" opacity=".5"/>
+    <circle cx="399" cy="69" r="5" fill="#30e3fa"/>
+  </g>
+</svg>

@@ -29,12 +29,12 @@ export default function ContactPage() {
         ]}
       />
 
-      <Section dark className="border-b-[3px] border-blue-light">
+      <Section dark className="border-b-[3px] border-accent-light">
         <SectionHead
           as="h1"
           eyebrow="Get in touch"
           title="Book a plant assessment"
-          lede="Tell us what you make and what is going wrong. We will come back with what we would look at first."
+          lede="Tell us what you make and where production slows down. Our engineers will help you decide what to investigate first."
         />
       </Section>
 
@@ -44,16 +44,16 @@ export default function ContactPage() {
 
           <aside className="space-y-5">
             <div className="rounded-card border border-paper-edge bg-paper-raised p-6">
-              <h2 className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-blue-deep m-0">Direct</h2>
+              <h2 className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent-deep m-0">Direct</h2>
               <ul className="mt-4 space-y-3.5 m-0 list-none p-0">
                 <li>
-                  <a href={site.phoneHref} className="font-display text-[1.1rem] font-bold text-ink hover:text-blue-deep">
+                  <a href={site.phoneHref} className="font-display text-[1.1rem] font-bold text-ink hover:text-accent-deep">
                     {site.phone}
                   </a>
                   <p className="text-step--1 text-ink-muted m-0">Phone and WhatsApp</p>
                 </li>
                 <li>
-                  <a href={`mailto:${site.email}`} className="text-blue-deep underline break-all">{site.email}</a>
+                  <a href={`mailto:${site.email}`} className="text-accent-deep underline break-all">{site.email}</a>
                   <p className="text-step--1 text-ink-muted m-0">Email</p>
                 </li>
                 <li>
@@ -67,7 +67,7 @@ export default function ContactPage() {
             </div>
 
             <div className="rounded-card border border-paper-edge bg-paper-raised p-6">
-              <h2 className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-blue-deep m-0">Office</h2>
+              <h2 className="font-mono text-[0.72rem] uppercase tracking-[0.12em] text-accent-deep m-0">Office</h2>
               <address className="mt-3 not-italic text-ink-soft">
                 {site.legalName}<br />
                 {site.address.locality}<br />
@@ -86,7 +86,7 @@ export default function ContactPage() {
             <details key={f.q} className="group py-4">
               <summary className="cursor-pointer list-none font-display text-[1.05rem] font-bold flex justify-between gap-4">
                 {f.q}
-                <span aria-hidden="true" className="text-blue-deep transition-transform group-open:rotate-45">+</span>
+                <span aria-hidden="true" className="text-accent-deep transition-transform group-open:rotate-45">+</span>
               </summary>
               <p className="mt-3 text-ink-soft m-0">{f.a}</p>
             </details>

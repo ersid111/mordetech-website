@@ -102,6 +102,9 @@ for (const [from, to] of [
   ['/services', '/solutions'],
   ['/about.html', '/about'],
   ['/case-study-1', '/case-studies/ai-vision-stamping-line'],
+  ['/case-study-1.html', '/case-studies/ai-vision-stamping-line'],
+  ['/case-study-2.html', '/case-studies/oee-predictive-press-shop'],
+  ['/case-study-3.html', '/case-studies/legacy-plc-scada-migration'],
   ['/demo', '/solutions/industrial-iot-oee'],
   ['/news', '/about'],
 ]) {

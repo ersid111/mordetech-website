@@ -10,17 +10,13 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Deep navy foundation. Reads as engineering and scale rather than
-        // startup; the restraint is what makes it feel global.
-        ground: { DEFAULT: '#0A1826', raised: '#11263A', edge: '#1D3348' },
-        paper: { DEFAULT: '#F7F8FA', raised: '#FFFFFF', edge: '#DDE3EA' },
-        ink: { DEFAULT: '#0F1C28', soft: '#33424F', muted: '#5A6875', invert: '#E9EEF3' },
-        // One accent. `DEFAULT` is the fill (white on it measures 5.98:1),
-        // `deep` is the text-safe variant on paper, `light` the variant on navy.
-        blue: { DEFAULT: '#0B62BF', deep: '#0A56A8', light: '#7FB4F0', wash: '#E8F0FA' },
-        // Copper is reserved for figures and data labels, never for chrome.
-        copper: { DEFAULT: '#8A4F20', light: '#E0A271', wash: '#F8EFE6' },
-        signal: { ok: '#2F6B46', warn: '#8A5A12', crit: '#9B2420' },
+        ground: { DEFAULT: '#051422', raised: '#10283C', edge: '#253E53' },
+        paper: { DEFAULT: '#081B2C', raised: '#0D2336', edge: '#284054' },
+        ink: { DEFAULT: '#F4F9FF', soft: '#C0D0E1', muted: '#9DB3C8', invert: '#F7F9FA' },
+        action: '#30E3FA',
+        accent: { DEFAULT: '#39E4F8', deep: '#8CF4FF', light: '#65E9FC', wash: '#10334B' },
+        copper: { DEFAULT: '#83EBFF', light: '#A7F5FF', wash: '#10334B' },
+        signal: { ok: '#5BF4BE', warn: '#FFCF84', crit: '#FFA79E' },
       },
       fontFamily: {
         display: ['var(--font-display)', 'system-ui', 'sans-serif'],
@@ -36,8 +32,8 @@ const config: Config = {
         'step-4': ['clamp(2.1rem,4.6vw,3rem)', { lineHeight: '1.12' }],
         'step-5': ['clamp(2.5rem,6vw,4rem)', { lineHeight: '1.06' }],
       },
-      maxWidth: { prose: '68ch', shell: '1140px' },
-      borderRadius: { card: '4px' },
+      maxWidth: { prose: '68ch', shell: '1550px' },
+      borderRadius: { card: '8px' },
     },
   },
   plugins: [],

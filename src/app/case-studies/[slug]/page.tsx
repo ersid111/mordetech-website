@@ -33,7 +33,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         ])}
       />
 
-      <Section dark className="border-b-[3px] border-blue-light">
+      <Section dark className="border-b-[3px] border-accent-light">
         <SectionHead as="h1" eyebrow={c.sector} title={c.title} />
         <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl">
           <div>
@@ -65,7 +65,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         <ul className="mt-8 space-y-4 max-w-prose">
           {c.solution.map((s) => (
             <li key={s} className="flex gap-3 text-ink-soft">
-              <span aria-hidden="true" className="text-blue-deep">✓</span>
+              <span aria-hidden="true" className="text-accent-deep">✓</span>
               <span>{s}</span>
             </li>
           ))}

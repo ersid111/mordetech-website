@@ -27,11 +27,11 @@ export default function SupportPage() {
         ]}
       />
 
-      <Section dark className="border-b-[3px] border-blue-light">
+      <Section dark className="border-b-[3px] border-accent-light">
         <SectionHead
           as="h1"
           eyebrow="Support"
-          title="A system is only as good as its second year"
+          title="Plant support and maintenance"
           lede="Commissioning is the start. What determines whether a system still earns its place in year three is how it is supported, updated and taught to new staff."
         />
       </Section>

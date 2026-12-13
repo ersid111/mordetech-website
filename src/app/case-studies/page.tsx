@@ -16,12 +16,12 @@ export default function CaseStudiesPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Case Studies', path: '/case-studies' }])} />
-      <Section dark className="border-b-[3px] border-blue-light">
+      <Section dark className="border-b-[3px] border-accent-light">
         <SectionHead
           as="h1"
           eyebrow="Selected work"
-          title="What the engineering actually involved"
-          lede="Described by scope and approach rather than by headline percentages. Measured results and customer names appear only once the customer has approved them in writing."
+          title="Industrial automation projects"
+          lede="See how our engineers tackled quality inspection, equipment monitoring and control system upgrades on working production lines."
         />
       </Section>
 
@@ -29,9 +29,9 @@ export default function CaseStudiesPage() {
         <div className="grid gap-6">
           {caseStudies.map((c) => (
             <article key={c.slug} className="rounded-card border border-paper-edge bg-paper-raised p-7">
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-blue-deep m-0">{c.sector}</p>
+              <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-accent-deep m-0">{c.sector}</p>
               <h2 className="mt-2.5 text-step-3">
-                <Link href={`/case-studies/${c.slug}`} className="text-ink hover:text-blue-deep transition-colors">
+                <Link href={`/case-studies/${c.slug}`} className="text-ink hover:text-accent-deep transition-colors">
                   {c.title}
                 </Link>
               </h2>
@@ -44,9 +44,7 @@ export default function CaseStudiesPage() {
 
         {anyPending && (
           <PendingNote>
-            Results and customer names for these projects are withheld pending written customer
-            approval. They are not omitted because they are poor — they are omitted because an
-            unverifiable number is worth less than an honest gap.
+            We publish customer names and measured results only with written approval.
           </PendingNote>
         )}
       </Section>

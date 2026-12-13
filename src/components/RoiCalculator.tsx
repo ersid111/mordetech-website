@@ -75,7 +75,7 @@ export function RoiCalculator() {
                 step={f.step ?? '1'}
                 value={raw[f.key]}
                 onChange={(e) => onChange(f.key, e.target.value)}
-                className="mt-2 w-full rounded-card border border-paper-edge bg-paper-raised px-3.5 py-2.5 text-ink focus-visible:border-blue-deep"
+                className="mt-2 w-full rounded-card border border-paper-edge bg-paper-raised px-3.5 py-2.5 text-ink focus-visible:border-accent-deep"
               />
             </div>
           ))}
@@ -108,7 +108,7 @@ export function RoiCalculator() {
 
         {result && (
           <details className="mt-6">
-            <summary className="cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] text-blue-deep">
+            <summary className="cursor-pointer font-mono text-[0.72rem] uppercase tracking-[0.1em] text-accent-deep">
               Assumptions used
             </summary>
             <ul className="mt-3 space-y-1.5 text-step--1 text-ink-soft">

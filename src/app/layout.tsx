@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
 };
 
-export const viewport = { themeColor: '#10161D', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#051422', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -33,7 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen flex flex-col">
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:left-4 focus:top-4 focus:rounded-card focus:bg-blue focus:px-4 focus:py-2.5 focus:font-display focus:font-bold focus:text-white"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-[100] focus:left-4 focus:top-4 focus:rounded-card focus:bg-accent focus:px-4 focus:py-2.5 focus:font-display focus:font-bold focus:text-ground"
         >
           Skip to content
         </a>

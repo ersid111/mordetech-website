@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { Section, SectionHead, Button, Card } from '@/components/ui';
+import { Section, SectionHead, Button } from '@/components/ui';
 import { SignalChain } from '@/components/SignalChain';
-import { GrowthTree } from '@/components/GrowthTree';
+import { InspectionCell } from '@/components/InspectionCell';
 import { solutions } from '@/content/solutions';
 import { industries } from '@/content/industries';
 import { caseStudies } from '@/content/case-studies';
@@ -9,190 +9,120 @@ import { site, whatsappHref } from '@/content/site';
 import { pageMeta, JsonLd, breadcrumbSchema } from '@/lib/seo';
 
 export const metadata = pageMeta({
-  title: 'Industrial Automation & Industry 4.0 for Manufacturing Plants',
+  title: 'Industrial Automation, AI Vision & IoT for Manufacturing Plants',
   description:
     'Siemens PLC and SCADA engineering, AI vision inspection, OEE and predictive maintenance for manufacturing plants. Pune, India.',
   path: '/',
 });
 
-const PROBLEMS = [
-  { title: 'Quality escapes', body: 'A defect found at final inspection has already absorbed every operation after the one that caused it. Found at the customer, it costs the relationship as well.' },
-  { title: 'Unplanned downtime', body: 'The stoppage itself is rarely the expensive part. It is the shift that cannot be recovered, the order that moves, and the overtime to catch up.' },
-  { title: 'Fragmented plant data', body: 'Production numbers assembled by hand are disputed in the meeting. Time goes into agreeing what happened instead of deciding what to do.' },
-  { title: 'Rising energy cost', body: 'Energy billed as one plant total cannot be attributed, so there is no way to tell an efficient line from a drifting one.' },
-];
-
-const DELIVERY = [
-  { n: '01', title: 'Discover', body: 'Walk the floor, watch a shift, agree what the real constraint is before proposing anything.' },
-  { n: '02', title: 'Engineer', body: 'Design and build off-line. Logic, screens and models developed against an agreed specification.' },
-  { n: '03', title: 'Integrate', body: 'Install into the existing line. Safety functions reviewed separately and left intact.' },
-  { n: '04', title: 'Validate', body: 'Factory acceptance before shipment, site acceptance on your floor with your parts and operators.' },
-  { n: '05', title: 'Support', body: 'Training, documentation and source handed over. Support arrangements agreed, not assumed.' },
-];
+function Arrow({ diagonal = false }: { diagonal?: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.9" aria-hidden="true" className="shrink-0">
+      <path d={diagonal ? 'M5 19 19 5M5 5h14v14' : 'M2 12h19m-8-8 8 8-8 8'} />
+    </svg>
+  );
+}
 
 export default function HomePage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }])} />
+      <InspectionCell />
 
-      {/* Hero */}
-      <section className="on-dark bg-ground text-ink-invert border-b-[3px] border-blue-light">
-        <div className="shell py-20 sm:py-28 grid items-center gap-14 lg:grid-cols-[1.08fr_1fr]">
+      <div className="technologies">
+        <div className="shell">
+          <p>Technologies<br /> we integrate</p>
+          <span className="siemens">SIEMENS</span>
+          <span className="mitsubishi">
+            <svg width="41" height="36" viewBox="0 0 60 52" fill="currentColor" aria-hidden="true">
+              <path d="M30 0 40 17.33 30 34.66 20 17.33ZM30 34.66H10L0 52H20ZM30 34.66H50L60 52H40Z"/>
+            </svg>
+            <span>MITSUBISHI<br />ELECTRIC</span>
+          </span>
+          <span className="schneider">Schneider<small>Electric</small></span>
+          <span className="opc">OPC <i>UA</i></span>
+          <span className="mqtt">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden="true">
+              <path d="M1 3A28 28 0 0 1 29 31M1 11A20 20 0 0 1 21 31M1 19A12 12 0 0 1 13 31M1 27A4 4 0 0 1 5 31"/>
+            </svg>MQTT
+          </span>
+        </div>
+      </div>
+
+      <Section id="solutions" className="bg-ground">
+        <div className="flex items-end justify-between gap-4 flex-wrap">
           <div>
-          <p className="eyebrow m-0">Industrial automation &amp; Industry 4.0 · {site.address.city}, India</p>
-          <h1 className="mt-5 text-step-5 max-w-[16ch]">Make every shift more predictable.</h1>
-          <p className="mt-6 text-step-1 text-ink-invert/75 max-w-[58ch]">
-            MordeTech combines control engineering, machine vision and plant data so manufacturers
-            can see what their lines are doing — and reduce the defects, downtime and energy cost
-            that follow from not knowing.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button href="/contact">Book a Plant Assessment</Button>
-            <Button href="/solutions" variant="ghost">Explore Solutions</Button>
+            <p className="eyebrow">Our solutions</p>
+            <h2 className="mt-3 text-step-4">From control to inspection</h2>
           </div>
-          <p className="mt-7 font-mono text-[0.76rem] text-ink-invert/50 m-0">
-            Siemens PLC &amp; SCADA · AI vision inspection · OPC UA · MQTT · OEE · Predictive maintenance
-          </p>
-          </div>
-          <GrowthTree />
+          <Link className="inline-flex items-center gap-3 font-display font-semibold text-accent hover:underline mb-1" href="/solutions">
+            All solutions <Arrow />
+          </Link>
         </div>
-      </section>
-
-      {/* Problems */}
-      <Section>
-        <SectionHead
-          eyebrow="What this costs you"
-          title="Four problems that show up on the P&L"
-          lede="Every plant has these. The difference is whether you can see them early enough to act."
-        />
-        <div className="mt-10 grid gap-5 sm:grid-cols-2">
-          {PROBLEMS.map((p) => (
-            <Card key={p.title}>
-              <h3 className="text-step-2">{p.title}</h3>
-              <p className="mt-2.5 text-ink-soft m-0">{p.body}</p>
-            </Card>
-          ))}
-        </div>
-      </Section>
-
-      {/* Solutions */}
-      <Section className="bg-paper-raised border-y border-paper-edge">
-        <SectionHead
-          eyebrow="What we build"
-          title="Four capabilities, one plant"
-          lede="Each is useful alone. Together they give a plant one consistent picture of itself."
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {solutions.map((s) => (
-            <Link
-              key={s.slug}
-              href={`/solutions/${s.slug}`}
-              className="group rounded-card border border-paper-edge bg-paper p-6 transition-colors hover:border-blue-deep"
-            >
-              <h3 className="text-step-2 group-hover:text-blue-deep transition-colors">{s.nav}</h3>
-              <p className="mt-1.5 font-mono text-[0.76rem] text-blue-deep m-0">{s.outcome}</p>
-              <p className="mt-3 text-ink-soft m-0">{s.summary}</p>
-              <p className="mt-4 font-display text-[0.9rem] font-bold text-blue-deep m-0">Read more →</p>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {solutions.map(s => (
+            <Link key={s.slug} href={`/solutions/${s.slug}`} className="equipment-card">
+              <div className={`product ${s.slug}`} />
+              <h3 className="text-xl flex items-center justify-between gap-2">{s.nav}<Arrow diagonal /></h3>
+              <p className="mt-3 text-ink-soft">{s.summary}</p>
             </Link>
           ))}
         </div>
       </Section>
 
-      {/* Architecture */}
       <Section dark>
-        <SectionHead
-          eyebrow="How it fits together"
-          title="From machine signal to business result"
-          lede="Nothing here replaces your control system or your safety functions. It reads what the plant already knows and puts it where a decision gets made."
-        />
-        <div className="mt-10"><SignalChain /></div>
-        <p className="mt-6 font-mono text-[0.76rem] text-ink-invert/50 max-w-prose">
-          Protocols: OPC UA · MQTT · Siemens S7 · Modbus TCP/RTU · Profinet &amp; Profibus via gateway
+        <SectionHead eyebrow="Connected systems" title="How machine data reaches your team"
+          lede="We read signals from the equipment you already run. Your control and safety systems stay in place." />
+        <div className="mt-8"><SignalChain /></div>
+        <p className="mt-10 font-mono text-xs text-ink-invert/75 leading-relaxed">
+          OPC UA · MQTT · Siemens S7 · Modbus TCP/RTU · Profinet &amp; Profibus via gateway
         </p>
       </Section>
 
-      {/* Industries */}
       <Section>
-        <SectionHead
-          eyebrow="Where we work"
-          title="Industries"
-          lede="The engineering differs less than the constraints do. What changes is the environment, the regulatory load and what a stoppage costs."
-        />
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {industries.map((i) => (
-            <Link
-              key={i.slug}
-              href={`/industries/${i.slug}`}
-              className="rounded-card border border-paper-edge bg-paper-raised p-5 transition-colors hover:border-blue-deep"
-            >
-              <h3 className="font-display text-[1.05rem]">{i.nav}</h3>
-              <p className="mt-2 text-step--1 text-ink-soft m-0">{i.summary}</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      {/* Case studies */}
-      <Section className="bg-paper-raised border-y border-paper-edge">
-        <SectionHead
-          eyebrow="Selected work"
-          title="What the engineering actually involved"
-          lede="Scope and approach, described plainly. Measured results and customer names are published only once the customer has approved them in writing."
-        />
-        <div className="mt-10 grid gap-5 md:grid-cols-3">
-          {caseStudies.map((c) => (
-            <Link
-              key={c.slug}
-              href={`/case-studies/${c.slug}`}
-              className="rounded-card border border-paper-edge bg-paper p-6 transition-colors hover:border-blue-deep"
-            >
-              <p className="font-mono text-[0.72rem] uppercase tracking-[0.1em] text-blue-deep m-0">{c.sector}</p>
-              <h3 className="mt-2.5 font-display text-[1.08rem] leading-snug">{c.title}</h3>
-              <p className="mt-3 text-step--1 text-ink-soft m-0 line-clamp-4">{c.challenge}</p>
-              <p className="mt-4 font-display text-[0.9rem] font-bold text-blue-deep m-0">Read the case →</p>
-            </Link>
-          ))}
-        </div>
-      </Section>
-
-      {/* Delivery */}
-      <Section>
-        <SectionHead
-          eyebrow="How we work"
-          title="Delivery method"
-          lede="Industrial projects fail at integration and adoption far more often than at engineering. The method is built around that."
-        />
-        <ol className="mt-10 grid gap-px bg-paper-edge sm:grid-cols-2 lg:grid-cols-5 rounded-card overflow-hidden border border-paper-edge">
-          {DELIVERY.map((d) => (
-            <li key={d.n} className="bg-paper-raised p-5">
-              <span className="font-mono text-[0.7rem] text-blue-deep">{d.n}</span>
-              <h3 className="mt-2.5 font-display text-[1rem]">{d.title}</h3>
-              <p className="mt-2 text-step--1 text-ink-soft m-0">{d.body}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* Conversion */}
-      <Section dark>
-        <div className="max-w-[62ch]">
-          <p className="eyebrow m-0">Next step</p>
-          <h2 className="mt-3 text-step-4">Find the largest opportunity in your plant.</h2>
-          <p className="mt-5 text-step-1 text-ink-invert/75">
-            A plant assessment is a structured walk of your line with your team: where quality is
-            lost, where availability goes, and what data already exists. You get our read on the
-            biggest opportunity, whether or not you engage us for the work.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href="/contact">Book a Plant Assessment</Button>
-            <Button href={whatsappHref('Hello MordeTech — I would like to arrange a plant assessment.')} variant="secondary" external>
-              WhatsApp the team
-            </Button>
-            <a href={site.phoneHref} className="inline-flex items-center px-5 py-3 font-display text-[0.95rem] font-bold text-ink-invert/80 hover:text-blue-light">
-              {site.phone}
-            </a>
+        <div className="grid lg:grid-cols-[2fr_3fr] gap-10">
+          <SectionHead eyebrow="Industries" title="Where we work"
+            lede="Explore the production challenges, equipment and operating conditions we work with in each industry." />
+          <div className="border-t border-paper-edge">
+            {industries.map((i) => (
+              <Link key={i.slug} href={`/industries/${i.slug}`}
+                className="flex justify-between gap-6 items-center py-5 border-b border-paper-edge hover:text-accent">
+                <h3 className="text-xl">{i.nav}</h3>
+                <Arrow diagonal />
+              </Link>
+            ))}
           </div>
         </div>
+      </Section>
+
+      <Section className="bg-ground">
+        <SectionHead eyebrow="Case studies" title="On the factory floor" />
+        <div className="mt-9 grid gap-8 md:grid-cols-3">
+          {caseStudies.map((c) => (
+            <Link key={c.slug} href={`/case-studies/${c.slug}`}
+              className="group border-t-2 border-paper-edge pt-6 hover:border-action transition-colors">
+              <p className="font-mono text-xs uppercase tracking-wider text-accent-deep">{c.sector}</p>
+              <h3 className="mt-3 text-step-2 group-hover:text-accent">{c.title}</h3>
+              <p className="mt-3 text-ink-soft">{c.challenge}</p>
+              <span className="mt-5 inline-flex gap-3 font-display text-sm font-bold items-center">Read case study <Arrow /></span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section dark className="border-b border-ground-edge">
+        <div className="flex flex-wrap items-center justify-between gap-8">
+          <SectionHead eyebrow="Plant assessment" title="Walk the line with our engineers"
+            lede="Show us where defects or delays occur. We’ll review the data you already collect and identify where automation can help most." />
+          <div className="flex gap-3 flex-wrap">
+            <Button href="/contact">Book a plant assessment <Arrow /></Button>
+            <Button href={whatsappHref('Hello MordeTech — I would like to arrange a plant assessment.')} variant="ghost" external>
+              WhatsApp us
+            </Button>
+          </div>
+        </div>
+        <a href={site.phoneHref} className="mt-4 inline-block text-accent-light hover:underline">{site.phone}</a>
       </Section>
     </>
   );

@@ -3,10 +3,11 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { primaryNav } from '@/lib/nav';
+import { primaryNav, footerNav } from '@/lib/nav';
 
 export function Header() {
   const pathname = usePathname();
+  const [dropdown, setDropdown] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
@@ -18,17 +19,24 @@ export function Header() {
   const [lastPath, setLastPath] = useState(pathname);
   if (pathname !== lastPath) {
     setLastPath(pathname);
+    setDropdown(null);
     setOpen(false);
   }
 
   // Escape closes and returns focus to the control that opened it.
   useEffect(() => {
     if (!open) return;
+    const desktop = window.matchMedia('(min-width: 1024px)');
+    const closeMenu = () => setOpen(false);
+    desktop.addEventListener('change', closeMenu);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(false); toggleRef.current?.focus(); }
     };
     document.addEventListener('keydown', onKey);
-    return () => document.removeEventListener('keydown', onKey);
+    return () => {
+      desktop.removeEventListener('change', closeMenu);
+      document.removeEventListener('keydown', onKey);
+    };
   }, [open]);
 
   // Trap focus inside the open panel; without this, tabbing walks the page
@@ -54,67 +62,84 @@ export function Header() {
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 
   return (
-    <header className="on-dark sticky top-0 z-50 bg-ground/95 backdrop-blur border-b border-ground-edge">
-      <div className="shell flex items-center justify-between gap-6 h-[72px]">
+    <header className="sticky top-0 z-50 bg-ground border-b border-paper-edge">
+      <div className="shell flex items-center justify-between gap-6 h-[68px] lg:h-[84px]">
         <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label={`MordeTech Solutions — home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/logo.svg" alt="" width={30} height={30} className="block" />
-          <span className="font-display font-extrabold text-[1.2rem] tracking-tight text-ink-invert">
-            Morde<span className="text-blue-light">Tech</span>
-          </span>
+          <img src="/images/logo.svg" alt="" width={43} height={43} className="block" />
+          <span className="brand-name">MordeTech<small>Solutions</small></span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-7">
-            {primaryNav.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  aria-current={isCurrent(item.href) ? 'page' : undefined}
-                  className={`font-mono text-[0.76rem] uppercase tracking-[0.1em] transition-colors hover:text-blue-light ${
-                    isCurrent(item.href) ? 'text-blue-light' : 'text-ink-invert/65'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            ))}
+        <nav aria-label="Primary" className="hidden lg:block" onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) setDropdown(null);
+        }}>
+          <ul className="flex items-center gap-7 xl:gap-10">
+            {primaryNav.map(item => {
+              const sublinks = item.href === '/industries' ? footerNav.Industries : item.children;
+              return (
+                <li key={item.href} className="relative flex items-center">
+                  <Link href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}
+                    className="desktop-link" onClick={() => setDropdown(null)}>
+                    {item.label}
+                  </Link>
+                  {sublinks && (
+                    <button type="button" aria-expanded={dropdown === item.href} aria-label={`Show ${item.label} menu`}
+                      className="p-1.5 hover:text-accent" onClick={() => setDropdown(dropdown === item.href ? null : item.href)}
+                      onKeyDown={e => { if (e.key === 'Escape') setDropdown(null); }}>
+                      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m2 5 6 6 6-6" /></svg>
+                    </button>
+                  )}
+                  {sublinks && dropdown === item.href && (
+                    <ul className="subnav" onKeyDown={e => {
+                      if (e.key === 'Escape') {
+                        (e.currentTarget.previousElementSibling as HTMLButtonElement).focus();
+                        setDropdown(null);
+                      }
+                    }}>
+                      {sublinks.map(link => <li key={link.href}>
+                        <Link href={link.href} onClick={() => setDropdown(null)}>{link.label}</Link>
+                      </li>)}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
         <div className="hidden lg:block shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center rounded-card bg-blue px-4 py-2.5 font-display text-[0.86rem] font-bold text-white hover:bg-blue/90 transition-colors"
+            className="inline-flex items-center gap-4 rounded-full bg-action px-6 py-3 font-display text-[0.92rem] font-semibold text-ground hover:bg-accent-deep transition-colors"
           >
-            Book a Plant Assessment
+            Talk to us <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" /></svg>
           </Link>
         </div>
 
         <button
           ref={toggleRef}
           type="button"
-          className="lg:hidden inline-flex items-center gap-2 rounded-card border border-ground-edge px-3 py-2.5 text-ink-invert"
+          className="lg:hidden inline-flex items-center gap-2 rounded-card border border-paper-edge px-3 py-2.5 text-ink"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
           <span className="font-mono text-[0.72rem] uppercase tracking-[0.1em]">{open ? 'Close' : 'Menu'}</span>
-          <span aria-hidden="true" className="text-blue-light">{open ? '✕' : '☰'}</span>
+          <span aria-hidden="true" className="text-accent">{open ? '✕' : '☰'}</span>
         </button>
       </div>
 
       {open && (
-        <div id="mobile-menu" ref={panelRef} className="lg:hidden border-t border-ground-edge bg-ground">
-          <nav aria-label="Primary mobile" className="shell py-5">
+        <div id="mobile-menu" ref={panelRef} className="lg:hidden max-h-[calc(100dvh-68px)] overflow-auto border-t border-paper-edge bg-ground">
+          <nav aria-label="Primary mobile" onClick={(e) => { if ((e.target as Element).closest('a')) setOpen(false); }} className="shell py-5">
             <ul className="flex flex-col">
               {primaryNav.map((item) => (
-                <li key={item.href} className="border-b border-ground-edge/60 last:border-0">
+                <li key={item.href} className="border-b border-paper-edge last:border-0">
                   <Link
                     href={item.href}
                     aria-current={isCurrent(item.href) ? 'page' : undefined}
                     className={`block py-3.5 font-display text-[1.05rem] ${
-                      isCurrent(item.href) ? 'text-blue-light' : 'text-ink-invert'
+                      isCurrent(item.href) ? 'text-accent' : 'text-ink'
                     }`}
                   >
                     {item.label}
@@ -124,7 +149,7 @@ export function Header() {
             </ul>
             <Link
               href="/contact"
-              className="mt-5 inline-flex w-full items-center justify-center rounded-card bg-blue px-4 py-3.5 font-display font-bold text-white"
+              className="mt-5 inline-flex w-full items-center justify-center rounded-md bg-action px-4 py-3.5 font-display font-bold text-ground"
             >
               Book a Plant Assessment
             </Link>

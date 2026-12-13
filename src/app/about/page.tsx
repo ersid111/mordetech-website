@@ -21,11 +21,11 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
 
-      <Section dark className="border-b-[3px] border-blue-light">
+      <Section dark className="border-b-[3px] border-accent-light">
         <SectionHead
           as="h1"
           eyebrow="About"
-          title="Engineers who have run the commissioning"
+          title="Industrial automation engineers in Pune"
           lede={`${site.legalName} was founded in ${site.founded} in ${site.address.city}, building automation and plant data systems for manufacturers.`}
         />
       </Section>
@@ -33,7 +33,7 @@ export default function AboutPage() {
       <Section>
         <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr]">
           <div className="max-w-prose">
-            <SectionHead title="Why the company exists" />
+            <SectionHead title="Why we started MordeTech" />
             <p className="mt-5 text-ink-soft">
               Plants rarely lack data. They lack data in a form anyone can act on before the shift
               ends. Control systems know what happened; the knowledge stays in the cabinet, and the
@@ -49,7 +49,7 @@ export default function AboutPage() {
           <div className="space-y-5">
             <Card>
               <h3 className="text-step-2">{site.people.founder.name}</h3>
-              <p className="font-mono text-[0.74rem] text-blue-deep mt-1 m-0">{site.people.founder.role}</p>
+              <p className="font-mono text-[0.74rem] text-accent-deep mt-1 m-0">{site.people.founder.role}</p>
               <p className="mt-3 text-ink-soft m-0">
                 Founded MordeTech in {site.founded} after years in industrial automation, having seen
                 how often good engineering fails at adoption rather than at design.
@@ -57,7 +57,7 @@ export default function AboutPage() {
             </Card>
             <Card>
               <h3 className="text-step-2">{site.people.engineeringLead.name}</h3>
-              <p className="font-mono text-[0.74rem] text-blue-deep mt-1 m-0">{site.people.engineeringLead.role}</p>
+              <p className="font-mono text-[0.74rem] text-accent-deep mt-1 m-0">{site.people.engineeringLead.role}</p>
               <p className="mt-3 text-ink-soft m-0">
                 Leads the software side: edge collection, vision pipelines, dashboards and the
                 integrations that connect them to the control layer.

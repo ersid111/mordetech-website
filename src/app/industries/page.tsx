@@ -14,11 +14,11 @@ export default function IndustriesPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }])} />
-      <Section dark className="border-b-[3px] border-blue-light">
+      <Section dark className="border-b-[3px] border-accent-light">
         <SectionHead
           as="h1"
           eyebrow="Industries"
-          title="The constraints change more than the engineering does"
+          title="Automation by industry"
           lede="A vision system in a pharma packing hall and one on a stamping line solve similar problems under very different rules. What differs is the environment, the regulatory load, and what an hour of downtime costs."
         />
       </Section>
@@ -29,9 +29,9 @@ export default function IndustriesPage() {
             <Link
               key={i.slug}
               href={`/industries/${i.slug}`}
-              className="group rounded-card border border-paper-edge bg-paper-raised p-6 transition-colors hover:border-blue-deep"
+              className="group rounded-card border border-paper-edge bg-paper-raised p-6 transition-colors hover:border-accent-deep"
             >
-              <h2 className="text-step-2 group-hover:text-blue-deep transition-colors">{i.title}</h2>
+              <h2 className="text-step-2 group-hover:text-accent-deep transition-colors">{i.title}</h2>
               <p className="mt-2.5 text-ink-soft m-0">{i.summary}</p>
               <ul className="mt-4 flex flex-wrap gap-2">
                 {i.pressures.slice(0, 2).map((p) => (

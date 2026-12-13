@@ -1,32 +1,67 @@
 import { launch } from './browser.mjs';
-const b = await launch();
+import assert from 'node:assert/strict';
 
-// Mid-animation and settled, so both states can be judged.
-for (const [label, wait] of [['mid', 1400], ['settled', 5000]]) {
-  const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 } });
-  const p = await ctx.newPage();
-  await p.goto('http://127.0.0.1:3500/', { waitUntil: 'load' });
-  await p.waitForTimeout(wait);
-  await p.screenshot({ path: `/tmp/shots/anim-${label}.png` });
-  await ctx.close();
+const browser = await launch();
+const base = 'http://127.0.0.1:3500/';
+try {
+  for (const width of [390, 1440]) {
+    const page = await browser.newPage({ viewport: { width, height: 940 } });
+    await page.goto(base);
+    const toggle = page.getByRole('button', { name: /^(Play|Pause) inspection animation/ });
+    const state = () => page.locator('.sweep').evaluate(el => getComputedStyle(el).transform);
+    await page.waitForTimeout(500);
+    const initial = await state();
+    await page.waitForTimeout(350);
+    assert.notEqual(await state(), initial, 'scan moves');
+    await toggle.click();
+    await page.waitForSelector('.inspection[data-paused="true"]');
+    await page.waitForTimeout(100);
+    const paused = await state();
+    await page.waitForTimeout(400);
+    assert.equal(await state(), paused, 'scan stays paused');
+    await toggle.press('Enter');
+    await page.waitForTimeout(350);
+    assert.notEqual(await state(), paused, 'keyboard resumes simulation');
+    await page.getByRole('button', { name: 'Replay inspection animation' }).click();
+    const phase = () => page.locator('.phase b').evaluateAll(elements =>
+      elements.findIndex(el => getComputedStyle(el).opacity === '1'));
+    assert.equal(await phase(), 0);
+    for (const index of [1, 2, 3]) {
+      await page.waitForFunction(i => getComputedStyle(document.querySelectorAll('.phase b')[i]).opacity === '1', index, { timeout: 4000 });
+    }
+    for (const spot of await page.locator('.spot').all()) {
+      await spot.click();
+      assert.equal(await spot.getAttribute('aria-expanded'), 'true');
+      assert.match(await page.locator('#equipment-detail a').getAttribute('href'), /^\/solutions\//);
+      await page.keyboard.press('Escape');
+      assert.equal(await spot.getAttribute('aria-expanded'), 'false');
+    }
+    if (width > 1024) {
+      const nav = page.getByRole('button', { name: 'Show Industries menu' });
+      await nav.click();
+      assert.equal(await page.locator('.subnav a').count(), 6);
+      await page.keyboard.press('Tab');
+      await page.keyboard.press('Escape');
+      assert.equal(await nav.getAttribute('aria-expanded'), 'false');
+    }
+    await page.getByRole('link', { name: 'Explore solutions' }).click();
+    await page.waitForURL(base + '#solutions');
+    await page.locator('.signal-chain').scrollIntoViewIfNeeded();
+    await page.waitForSelector('.signal-chain .transmitting');
+    await page.waitForSelector('.inspection[data-paused="true"]');
+    await page.getByRole('button', { name: 'Replay signal flow' }).click();
+    await page.waitForFunction(() => document.querySelector('.signal-chain').getAnimations({subtree:true}).length > 0);
+    console.log(width + 'px: scan, pause, keyboard resume, four phases, equipment details, anchor, auto-pause and signal flow OK');
+    await page.close();
+  }
+  const reduced = await browser.newPage({ reducedMotion: 'reduce' });
+  await reduced.goto(base);
+  await reduced.locator('.signal-chain').scrollIntoViewIfNeeded();
+  await reduced.waitForSelector('.signal-chain .transmitting');
+  assert.equal(await reduced.locator('.simulation button, .signal-chain button').filter({visible:true}).count(), 0);
+  assert.equal(await reduced.evaluate(() => document.getAnimations().filter(a => a instanceof CSSAnimation).length), 0);
+  assert.equal(await reduced.locator('.phase b:last-child').evaluate(el => getComputedStyle(el).opacity), '1');
+  console.log('Reduced motion: static scene, visible verdict and no motion controls OK');
+} finally {
+  await browser.close();
 }
-
-// Reduced motion must show the finished drawing immediately.
-const ctx = await b.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
-const p = await ctx.newPage();
-await p.goto('http://127.0.0.1:3500/', { waitUntil: 'load' });
-await p.waitForTimeout(400);
-const r = await p.evaluate(() => {
-  const svg = document.querySelector('.growth svg');
-  const strokes = [...svg.querySelectorAll('.gt-draw')];
-  const nodes = [...svg.querySelectorAll('.gt-node')];
-  const off = strokes.map(s => parseFloat(getComputedStyle(s).strokeDashoffset) || 0);
-  const op = nodes.map(n => parseFloat(getComputedStyle(n).opacity));
-  return { strokesDrawn: off.every(v => v === 0), nodesVisible: op.every(v => v === 1),
-           anim: getComputedStyle(strokes[0]).animationName };
-});
-console.log('reduced-motion:', JSON.stringify(r));
-await p.screenshot({ path: '/tmp/shots/anim-reduced.png' });
-await ctx.close();
-await b.close();
-console.log('captured');

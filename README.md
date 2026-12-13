@@ -1,6 +1,6 @@
 # MordeTech Solutions — website
 
-Next.js 15 (App Router) + TypeScript + Tailwind. Every page is generated as
+Next.js 16 (App Router) + TypeScript + Tailwind. Every page is generated as
 static HTML at build time; only the lead API runs on demand.
 
 ```bash
@@ -28,7 +28,7 @@ is sent.
 src/
   app/            routes; each folder is a URL
     api/lead/     form submission endpoint (the only server-rendered route)
-  components/     Header, Footer, LeadForm, RoiCalculator, SignalChain, ui
+  components/     Header, Footer, LeadForm, RoiCalculator, InspectionCell, SignalChain, ui
   content/        all copy and business facts — edit here, not in components
   lib/            nav model, SEO helpers, validation schema, ROI calculation
 legacy/           the previous static site, kept for reference, never deployed
@@ -86,55 +86,42 @@ leads stay separate, and use its URL here.
 
 ## Design system
 
-Tokens live in `tailwind.config.ts`; components never hardcode a hex value.
+The shared palette lives in `tailwind.config.ts`. The inspection illustration uses its own sensor colours.
 
 | Token | Use |
 |---|---|
 | `ground` / `ground-raised` / `ground-edge` | Deep navy foundation for dark sections |
-| `paper` / `paper-raised` / `paper-edge` | Light surfaces for reading |
+| `paper` / `paper-raised` / `paper-edge` | Layered navy reading surfaces |
 | `ink` / `ink-soft` / `ink-muted` / `ink-invert` | Text, in descending emphasis |
-| `blue` | The single accent. `blue` fills, `blue-deep` is text-safe on paper, `blue-light` on navy |
+| `action` / `accent` | Cyan fills with navy text and cyan links on dark surfaces |
 | `copper` | Figures and data only — never chrome. `copper-light` on navy |
 | `signal-ok` / `signal-warn` / `signal-crit` | State, kept separate from the accent |
 
 Type: Archivo (display), Source Sans 3 (body), IBM Plex Mono (data labels), all
 self-hosted at build time by `next/font`.
 
-Every token combination used for text is verified against WCAG AA by
+Sample pages are checked for text contrast by
 `tools/qa/contrast.mjs`. Changing a colour means re-running it.
 
-## The hero animation
+## AI vision demo
 
-`src/components/GrowthTree.tsx` draws the plant's signal chain as a growing
-tree: roots are instruments on the machine, the trunk is control, branches are
-data moving, nodes are measurement points, and the copper mark at the crown is
-the result returned. The company logo is a tree with nodes on its branches, so
-this animates the mark rather than decorating around it.
+Use **Try AI vision** on the homepage to inspect a clear part, a blocked bore or a chipped rim.
+**Show on line** passes the classification to the animated PLC and IoT display.
+The three-nearest-neighbours classifier in `src/lib/vision.ts` compares two image
+features with 24 synthetic references. It runs locally and only demonstrates
+these synthetic examples. It has no connection to a real camera or control system.
 
-It is SVG and CSS with no JavaScript and no video — a few KB rather than several
-megabytes, sharp at any size, and impossible to block rendering. The sequence
-runs once over about four and a half seconds and then rests; nothing loops.
-Under `prefers-reduced-motion` the finished drawing is shown with no animation.
+## Industrial inspection animation
 
-Two things to know before editing it:
+The homepage uses an illustrative AI-generated factory scene. It depicts a
+simulated inspection and does not represent a customer installation or a live
+data feed. The logo uses a white tree on black with a white wordmark.
 
-- The trunk is a perfectly vertical line, so its gradient must use
-  `gradientUnits="userSpaceOnUse"`. A bounding-box gradient collapses on a
-  zero-width box and the stroke does not paint at all.
-- The `--len` values in `globals.css` must stay at or above the longest path in
-  each group, or the dash pattern repeats and the stroke draws in broken
-  segments. Measure them with `node tools/qa/pathlen.mjs` against a running
-  server after changing any path.
-
-## Replacing the hero visual
-
-`src/components/HeroVisual.tsx` draws an inline SVG: a process signal settling
-into a tolerance band. It is there because no production photography was
-supplied, and a stock photo implying a customer would be worse than none.
-
-To use a real photograph, replace that component with a `next/image` of a control
-panel, vision station or plant floor at roughly 520×300, and keep the caption
-row beneath it or delete it.
+`src/components/InspectionCell.tsx` positions an SVG scan and animated data paths
+over the 1536 × 1024 factory WebP. The eight-second animation covers scanning, AI inspection, PLC acknowledgement and an IoT dashboard update. Each of the four equipment controls links to a solution. Keep the photo, SVG viewBox and callouts aligned when
+replacing the image. The animation pauses off-screen, on user request and under
+reduced motion. SignalChain illustrates how a vibration sample reaches a
+maintenance team. It plays once on entry and has a replay button.
 
 ## Deployment
 
@@ -145,7 +132,7 @@ a stale Next.js export carrying outdated canonical tags.
 
 ## Redirects
 
-Old URLs 301 to their new homes in `next.config.ts`. Both extensionless and
+Old URLs permanently redirect to their new homes in `next.config.ts`. Both extensionless and
 `.html` forms are covered, so inbound links and search rankings survive.
 
 | Old | New |
@@ -164,13 +151,16 @@ npm run check                                    # types, lint, 23 unit tests
 node tools/qa/audit.mjs                          # links, headings, schema, redirects
 node tools/qa/contrast.mjs                       # WCAG AA contrast
 node tools/qa/interaction.mjs                    # form, calculator, keyboard, responsive
+node tools/qa/vision.mjs                         # AI demo and controller outcomes
+node tools/qa/anim.mjs                           # inspection, pause, replay, reduced motion
+node tools/qa/share.mjs                          # regenerate the social preview after hero or logo changes
 node tools/qa/perf.mjs                           # Core Web Vitals
 ```
 
 The QA scripts need a running server and a Chromium binary:
 
 ```bash
-npm start &
+npm start -- -H 127.0.0.1 -p 3500 &
 CHROMIUM_PATH=/path/to/chrome node tools/qa/audit.mjs
 ```
 
