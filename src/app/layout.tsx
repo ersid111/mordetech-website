@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, Source_Sans_3, IBM_Plex_Mono } from 'next/font/google';
+import { Manrope, Geist, IBM_Plex_Mono } from 'next/font/google';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { JsonLd, organizationSchema } from '@/lib/seo';
@@ -8,8 +8,8 @@ import './globals.css';
 
 // Self-hosted at build time by next/font: no third-party request on page load,
 // and no layout shift from a late-arriving font file.
-const display = Archivo({ subsets: ['latin'], weight: ['500', '600', '700', '800'], variable: '--font-display', display: 'swap' });
-const body = Source_Sans_3({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-body', display: 'swap' });
+const display = Manrope({ subsets: ['latin'], variable: '--font-display', display: 'swap' });
+const body = Geist({ subsets: ['latin'], variable: '--font-body', display: 'swap' });
 const mono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-mono', display: 'swap' });
 
 export const metadata: Metadata = {
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
   icons: { icon: '/favicon.svg' },
 };
 
-export const viewport = { themeColor: '#051422', width: 'device-width', initialScale: 1 };
+export const viewport = { themeColor: '#040e1c', width: 'device-width', initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

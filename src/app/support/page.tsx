@@ -27,7 +27,7 @@ export default function SupportPage() {
         ]}
       />
 
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className="page-mast">
         <SectionHead
           as="h1"
           eyebrow="Support"

@@ -29,7 +29,7 @@ export default function ContactPage() {
         ]}
       />
 
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className="page-mast">
         <SectionHead
           as="h1"
           eyebrow="Get in touch"

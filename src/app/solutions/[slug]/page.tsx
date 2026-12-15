@@ -34,7 +34,7 @@ export default async function SolutionPage({ params }: { params: Promise<{ slug:
         ]}
       />
 
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className={s.slug === 'ai-vision-inspection' ? 'page-mast mast-camera' : s.slug === 'smart-automation' ? 'page-mast mast-robot' : 'page-mast'}>
         <SectionHead as="h1" eyebrow="Solution" title={s.title} lede={s.summary} />
         <p className="mt-6 font-mono text-[0.8rem] text-accent-light m-0">{s.outcome}</p>
         <div className="mt-8"><Button href="/contact">Book a Plant Assessment</Button></div>

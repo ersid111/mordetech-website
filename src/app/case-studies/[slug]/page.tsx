@@ -33,7 +33,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         ])}
       />
 
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className="page-mast">
         <SectionHead as="h1" eyebrow={c.sector} title={c.title} />
         <dl className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 max-w-4xl">
           <div>

@@ -111,6 +111,14 @@ The three-nearest-neighbours classifier in `src/lib/vision.ts` compares two imag
 features with 24 synthetic references. It runs locally and only demonstrates
 these synthetic examples. It has no connection to a real camera or control system.
 
+## Factory scenes
+
+The homepage opens with three manually selected scenes in FactoryHero.tsx.
+A canvas draws sparks over the welding arc. CSS animates the status LEDs
+and inspection beam on the other slides. The scenes pause off screen and
+respect reduced motion. The photographs are generated illustrations.
+The AI vision button and the inspection section open the same interactive demo.
+
 ## Industrial inspection animation
 
 The homepage uses an illustrative AI-generated factory scene. It depicts a

@@ -62,7 +62,7 @@ export function Header() {
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(href + '/');
 
   return (
-    <header className="sticky top-0 z-50 bg-ground border-b border-paper-edge">
+    <header className="site-header sticky top-0 z-50">
       <div className="shell flex items-center justify-between gap-6 h-[68px] lg:h-[84px]">
         <Link href="/" className="flex items-center gap-2.5 shrink-0" aria-label={`MordeTech Solutions — home`}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -73,7 +73,7 @@ export function Header() {
         <nav aria-label="Primary" className="hidden lg:block" onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setDropdown(null);
         }}>
-          <ul className="flex items-center gap-7 xl:gap-10">
+          <ul className="flex items-center gap-6 xl:gap-9">
             {primaryNav.map(item => {
               const sublinks = item.href === '/industries' ? footerNav.Industries : item.children;
               return (
@@ -110,9 +110,9 @@ export function Header() {
         <div className="hidden lg:block shrink-0">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-4 rounded-full bg-action px-6 py-3 font-display text-[0.92rem] font-semibold text-ground hover:bg-accent-deep transition-colors"
+            className="inline-flex items-center gap-4 rounded-md bg-action px-6 py-3.5 font-display text-[0.92rem] font-semibold text-ground hover:bg-accent-deep transition-colors"
           >
-            Talk to us <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" /></svg>
+            Get in touch <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12" /></svg>
           </Link>
         </div>
 

@@ -21,7 +21,7 @@ export default function AboutPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }])} />
 
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className="page-mast mast-robot">
         <SectionHead
           as="h1"
           eyebrow="About"

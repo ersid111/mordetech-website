@@ -2,7 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { Button } from './ui';
+import { FactoryHero } from './FactoryHero';
 import { VisionDemo, pass, type Verdict } from './VisionDemo';
 import { useEffect, useRef, useState } from 'react';
 
@@ -17,7 +17,7 @@ const points = [
     detail: 'A vibration sensor tracks the conveyor motor so the maintenance team can see changes between shifts.' },
 ];
 
-export function InspectionCell() {
+export function InspectionCell({ children }: { children: React.ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [demoOpen, setDemoOpen] = useState(false);
   const [verdict, setVerdict] = useState<Verdict>(['Clear', 'Clear']);
@@ -62,126 +62,121 @@ export function InspectionCell() {
     setPaused(false);
     setRun(n => n + 1);
     dialog.current?.close();
-    cell.current?.scrollIntoView({ block: 'nearest' });
+    cell.current?.focus({ preventScroll: true });
+    cell.current?.scrollIntoView({ block: 'center' });
   }
 
   return (
-    <section className="plant-hero">
-      <div className="shell intro">
-        <div className="hero-copy">
-          <p className="eyebrow">Industry 4.0 solutions</p>
-          <h1>Industrial<br />automation with<br /><span>AI &amp; IoT.</span></h1>
-          <p className="hero-description">
-            We connect machines, controls and AI vision to help manufacturers catch defects early and keep production moving.
-          </p>
-          <div className="hero-actions">
-            <Button href="#solutions">Explore solutions <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8" /></svg></Button>
-            <button type="button" className="btn-ghost demo-trigger" aria-haspopup="dialog" onClick={openDemo}>
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-                <path d="M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5M8 6l6 4-6 4Z" />
-              </svg>
-              Try AI vision
-            </button>
+    <>
+      <FactoryHero onDemo={openDemo} />
+      {children}
+      <section className="inspection-lab" aria-labelledby="lab-title">
+        <div className="shell intro">
+          <div className="lab-copy">
+            <p className="eyebrow">Interactive demo</p>
+            <h2 className="text-step-4 mt-4" id="lab-title">How AI inspects a part</h2>
+            <p className="lede mt-5">Choose a sample and see how the camera, controller and IoT dashboard handle a blocked opening or a chipped edge.</p>
+            <button type="button" className="lab-trigger" onClick={openDemo} aria-haspopup="dialog">Inspect a sample <span aria-hidden="true">→</span></button>
           </div>
-        </div>
 
-        <figure ref={cell} className="inspection" data-paused={paused || !visible || demoOpen} data-reject={!accepted}
-          onKeyDown={e => { if (e.key === 'Escape') close(); }}
-          onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setActive(null); }}>
-          <div className="machine">
-            <Image src="/images/factory.webp" alt="Robotic production line with a vision camera, conveyor motor and PLC cabinet"
-              width={1536} height={1024} unoptimized preload />
-            <svg key={run} className="cell-fx" viewBox="0 0 1536 1024" fill="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="beam" x2="0" y2="1">
-                  <stop stopColor="#0ce9ff" stopOpacity=".85" />
-                  <stop offset="1" stopColor="#00cbff" stopOpacity=".25" />
-                </linearGradient>
-              </defs>
-              {/* Optical field and the two machined bores. */}
-              <g className="optics">
-                <path d="M867 341H910L1015 448 889 500 845 476Z" fill="url(#beam)" />
-                <path d="M867 341 845 476 889 500 1015 448 910 341" stroke="#00cfff" strokeWidth="3" />
-                <path className="sweep" d="M861 355 908 348" stroke="#95ffff" strokeWidth="7" />
-              </g>
-              <g className="targets" stroke="#03f5ff" strokeWidth="6">
-                <ellipse stroke={verdict[0] === 'Clear' ? undefined : '#ff7387'} cx="919" cy="482" rx="32" ry="14" />
-                <ellipse stroke={verdict[1] === 'Clear' ? undefined : '#ff7387'} cx="971" cy="466" rx="30" ry="13" />
-                <path d="M854 498v-37h31m96-26h29v30M899 504h-22v-14" />
-              </g>
-              {/* The image reaches the AI processor before the controller. */}
-              <path className="wire" d="M888 285Q731 230 803 107" />
-              <path className="transfer inference" pathLength="100" d="M888 285Q731 230 803 107" />
-              <g transform="translate(801 105)" className="ai-chip">
-                <path d="M-32-48v-14M0-48v-14M32-48v-14M-32 48v14M0 48v14M32 48v14M-58-24h-14M-58 0h-14M-58 24h-14M58-24h14M58 0h14M58 24h14" stroke="currentColor" strokeWidth="5" />
-                <rect x="-58" y="-48" width="116" height="96" rx="16" fill="#062336" stroke="currentColor" strokeWidth="4" />
-                <text y="19" textAnchor="middle" fill="currentColor" fontSize="54" fontWeight="700">AI</text>
-              </g>
-              <g strokeLinecap="round">
-                {/* Sample to controller, then out to the dashboard. */}
-                <path className="wire" d="M875 105Q1090 48 1155 211" />
-                <path className="transfer" pathLength="100" d="M875 105Q1090 48 1155 211" />
-                <path className="wire" d="M1155 211C1460 75 1570 518 1290 866" />
-                <path className="transfer uplink" pathLength="100" d="M1155 211C1460 75 1570 518 1290 866" />
-                <path className="motor-feed" pathLength="100" d="M351 842 440 850 635 785 1014 688Q1040 686 1040 644L1040 539" />
-              </g>
-              <g transform="translate(1155,214) skewY(-8)">
-                <path d="M-32 1h11l5-7 7 15 8-22 6 14h9l6-5 4 5h9" stroke="#30e3fa" strokeWidth="3.5" />
-              </g>
-              <g className="plc-pass">
-                <path d="M1122 194 1188 185V236L1122 246Z" fill={accepted ? '#004e41' : '#64172b'} />
-                {accepted
-                  ? <path d="M1135 215 1149 227 1175 198" stroke="#52ffae" strokeWidth="8" />
-                  : <path d="M1140 202l30 25m-30 3 30-32" stroke="#ff9ea6" strokeWidth="8" />}
-              </g>
-            </svg>
-
-            {points.map((p, i) => (
-              <div key={p.slug}>
-                <button className="spot" style={{left: `${p.x / 15.36}%`, top: `${p.y / 10.24}%`}}
-                  aria-label={p.name} aria-expanded={active === i} aria-controls={active === i ? 'equipment-detail' : undefined}
-                  onClick={() => setActive(active === i ? null : i)}>
-                  <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
-                </button>
-                {point && active === i && (
-                  <div id="equipment-detail" className={`equipment-detail ${p.x > 768 ? 'left' : 'right'}`}>
-                    <button aria-label="Close equipment detail" onClick={close}>×</button>
-                    <strong>{p.name}</strong>
-                    <p>{p.detail}</p>
-                    <Link href={`/solutions/${p.slug}`}>Explore solution →</Link>
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-          <figcaption className="simulation">
-            <span className="sr-only">AI and IoT simulation. A camera inspects two bores, sends a {accepted ? 'pass' : 'reject'} signal to the PLC and updates the dashboard.</span>
-            <div key={run} className="monitor" aria-hidden="true">
-              <svg viewBox="0 0 40 40" fill="none" width="32" height="32">
-                <path d="M4 13V5h9m14 0h9v8M4 27v8h9m14 0h9v-8M7 21h6l4-9 6 16 4-7h6" stroke="currentColor" strokeWidth="2.5" />
+          <figure tabIndex={-1} ref={cell} className="inspection" data-paused={paused || !visible || demoOpen} data-reject={!accepted}
+            onKeyDown={e => { if (e.key === 'Escape') close(); }}
+            onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setActive(null); }}>
+            <div className="machine">
+              <Image src="/images/factory.webp" alt="Robotic production line with a vision camera, conveyor motor and PLC cabinet"
+                width={1536} height={1024} unoptimized />
+              <svg key={run} className="cell-fx" viewBox="0 0 1536 1024" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="beam" x2="0" y2="1">
+                    <stop stopColor="#0ce9ff" stopOpacity=".85" />
+                    <stop offset="1" stopColor="#00cbff" stopOpacity=".25" />
+                  </linearGradient>
+                </defs>
+                {/* Optical field and the two machined bores. */}
+                <g className="optics">
+                  <path d="M867 341H910L1015 448 889 500 845 476Z" fill="url(#beam)" />
+                  <path d="M867 341 845 476 889 500 1015 448 910 341" stroke="#00cfff" strokeWidth="3" />
+                  <path className="sweep" d="M861 355 908 348" stroke="#95ffff" strokeWidth="7" />
+                </g>
+                <g className="targets" stroke="#03f5ff" strokeWidth="6">
+                  <ellipse stroke={verdict[0] === 'Clear' ? undefined : '#ff7387'} cx="919" cy="482" rx="32" ry="14" />
+                  <ellipse stroke={verdict[1] === 'Clear' ? undefined : '#ff7387'} cx="971" cy="466" rx="30" ry="13" />
+                  <path d="M854 498v-37h31m96-26h29v30M899 504h-22v-14" />
+                </g>
+                {/* The image reaches the AI processor before the controller. */}
+                <path className="wire" d="M888 285Q731 230 803 107" />
+                <path className="transfer inference" pathLength="100" d="M888 285Q731 230 803 107" />
+                <g transform="translate(801 105)" className="ai-chip">
+                  <path d="M-32-48v-14M0-48v-14M32-48v-14M-32 48v14M0 48v14M32 48v14M-58-24h-14M-58 0h-14M-58 24h-14M58-24h14M58 0h14M58 24h14" stroke="currentColor" strokeWidth="5" />
+                  <rect x="-58" y="-48" width="116" height="96" rx="16" fill="#062336" stroke="currentColor" strokeWidth="4" />
+                  <text y="19" textAnchor="middle" fill="currentColor" fontSize="54" fontWeight="700">AI</text>
+                </g>
+                <g strokeLinecap="round">
+                  {/* Sample to controller, then out to the dashboard. */}
+                  <path className="wire" d="M875 105Q1090 48 1155 211" />
+                  <path className="transfer" pathLength="100" d="M875 105Q1090 48 1155 211" />
+                  <path className="wire" d="M1155 211C1460 75 1570 518 1290 866" />
+                  <path className="transfer uplink" pathLength="100" d="M1155 211C1460 75 1570 518 1290 866" />
+                  <path className="motor-feed" pathLength="100" d="M351 842 440 850 635 785 1014 688Q1040 686 1040 644L1040 539" />
+                </g>
+                <g transform="translate(1155,214) skewY(-8)">
+                  <path d="M-32 1h11l5-7 7 15 8-22 6 14h9l6-5 4 5h9" stroke="#30e3fa" strokeWidth="3.5" />
+                </g>
+                <g className="plc-pass">
+                  <path d="M1122 194 1188 185V236L1122 246Z" fill={accepted ? '#004e41' : '#64172b'} />
+                  {accepted
+                    ? <path d="M1135 215 1149 227 1175 198" stroke="#52ffae" strokeWidth="8" />
+                    : <path d="M1140 202l30 25m-30 3 30-32" stroke="#ff9ea6" strokeWidth="8" />}
+                </g>
               </svg>
-              <div>
-                <span>AI + IoT simulation</span>
-                <div className="phase">{phases.map(p => <b key={p}>{p}</b>)}</div>
-              </div>
+
+              {points.map((p, i) => (
+                <div key={p.slug}>
+                  <button className="spot" style={{left: `${p.x / 15.36}%`, top: `${p.y / 10.24}%`}}
+                    aria-label={p.name} aria-expanded={active === i} aria-controls={active === i ? 'equipment-detail' : undefined}
+                    onClick={() => setActive(active === i ? null : i)}>
+                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+                  </button>
+                  {point && active === i && (
+                    <div id="equipment-detail" className={`equipment-detail ${p.x > 768 ? 'left' : 'right'}`}>
+                      <button aria-label="Close equipment detail" onClick={close}>×</button>
+                      <strong>{p.name}</strong>
+                      <p>{p.detail}</p>
+                      <Link href={`/solutions/${p.slug}`}>Explore solution →</Link>
+                    </div>
+                  )}
+                </div>
+              ))}
             </div>
-            <button aria-label={paused ? 'Play inspection animation' : 'Pause inspection animation'}
-              onClick={() => setPaused(!paused)}>
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                <path d={paused ? 'M4 2 14 8 4 14Z' : 'M3 2h3v12H3zm6 0h3v12H9z'} />
-              </svg>
-            </button>
-            <button aria-label="Replay inspection animation" onClick={() => { setPaused(false); setRun(n => n+1); }}>
-              <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M3 2v6h6M3 8a7 7 0 1 1 0 5" />
-              </svg>
-            </button>
-          </figcaption>
-        </figure>
-      </div>
+            <figcaption className="simulation">
+              <span className="sr-only">AI and IoT simulation. A camera inspects two bores, sends a {accepted ? 'pass' : 'reject'} signal to the PLC and updates the dashboard.</span>
+              <div key={run} className="monitor" aria-hidden="true">
+                <svg viewBox="0 0 40 40" fill="none" width="32" height="32">
+                  <path d="M4 13V5h9m14 0h9v8M4 27v8h9m14 0h9v-8M7 21h6l4-9 6 16 4-7h6" stroke="currentColor" strokeWidth="2.5" />
+                </svg>
+                <div>
+                  <span>AI + IoT simulation</span>
+                  <div className="phase">{phases.map(p => <b key={p}>{p}</b>)}</div>
+                </div>
+              </div>
+              <button aria-label={paused ? 'Play inspection animation' : 'Pause inspection animation'}
+                onClick={() => setPaused(!paused)}>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d={paused ? 'M4 2 14 8 4 14Z' : 'M3 2h3v12H3zm6 0h3v12H9z'} />
+                </svg>
+              </button>
+              <button aria-label="Replay inspection animation" onClick={() => { setPaused(false); setRun(n => n+1); }}>
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M3 2v6h6M3 8a7 7 0 1 1 0 5" />
+                </svg>
+              </button>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
       <dialog ref={dialog} className="vision-demo" aria-labelledby="demo-heading" onClose={() => setDemoOpen(false)}>
         {demoOpen && <VisionDemo onApply={applyInspection} />}
       </dialog>
-    </section>
+    </>
   );
 }

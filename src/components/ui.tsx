@@ -27,7 +27,7 @@ export function Button({
   href, children, variant = 'primary', external = false,
 }: { href: string; children: ReactNode; variant?: 'primary' | 'secondary' | 'ghost'; external?: boolean }) {
   const base =
-    'inline-flex items-center justify-center gap-3 rounded-full px-6 py-3.5 font-display text-[0.95rem] font-semibold transition-colors';
+    'inline-flex items-center justify-center gap-3 rounded-md px-6 py-3.5 font-display text-[0.95rem] font-semibold transition-colors';
   const styles = {
     primary: 'bg-action text-ground hover:bg-accent-deep',
     secondary: 'bg-ground text-white hover:bg-ground-raised',

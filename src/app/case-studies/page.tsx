@@ -16,7 +16,7 @@ export default function CaseStudiesPage() {
   return (
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Case Studies', path: '/case-studies' }])} />
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className="page-mast mast-camera">
         <SectionHead
           as="h1"
           eyebrow="Selected work"

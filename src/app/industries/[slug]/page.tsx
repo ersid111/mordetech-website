@@ -39,7 +39,7 @@ export default async function IndustryPage({ params }: { params: Promise<{ slug:
         ])}
       />
 
-      <Section dark className="border-b-[3px] border-accent-light">
+      <Section dark className="page-mast mast-robot">
         <SectionHead as="h1" eyebrow="Industry" title={i.title} lede={i.summary} />
         <div className="mt-8"><Button href="/contact">Book a Plant Assessment</Button></div>
       </Section>
